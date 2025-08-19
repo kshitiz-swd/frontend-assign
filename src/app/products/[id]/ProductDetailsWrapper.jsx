@@ -18,6 +18,7 @@ export default function ProductDetailsWrapper({ product }) {
   // BUG 6: Empty dependency array - won't reset when color changes
   useEffect(() => {
     setSelectedSize('');
+    setSelectedColor(product.variants[0]?.color || '');
   }, []);
 
   // BUG 5: Only checks size, not color

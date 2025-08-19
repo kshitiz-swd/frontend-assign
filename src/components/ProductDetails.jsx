@@ -63,7 +63,7 @@ const ProductDetails = ({
             Size: {selectedSize || 'Select a size'}
           </h3>
           <div className="flex flex-wrap gap-3">
-            {availableSizesForColor.map((size) => (
+            {product.variants.find((v) => v.color === selectedColor)?.sizes.map((size) => (
               <button
                 key={size}
                 // BUG 7: Missing focus styles
