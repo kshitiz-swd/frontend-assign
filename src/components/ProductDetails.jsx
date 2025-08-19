@@ -1,4 +1,5 @@
 // components/ProductDetails.js
+import Image from 'next/image';
 import React, { useEffect } from 'react';
 
 const ProductDetails = ({
@@ -36,7 +37,7 @@ const ProductDetails = ({
       {/* Product Image */}
       <div className="md:w-1/2 flex justify-center items-center bg-gray-100 rounded-lg overflow-hidden shadow-md">
         {/* BUG 4: Non-optimized image with missing alt text */}
-        <img src={product.imageUrl} alt="" className="w-full h-auto" />
+        <Image src={product.imageUrl} alt={product.name} width={600} height={400} className="w-full h-auto" />
       </div>
 
       {/* Product Info */}

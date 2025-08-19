@@ -1,10 +1,9 @@
-"use client"; // if using App Router
+"use client"; 
 import useSWR from "swr";
-import Header from "../components/Header";
 import { CartProvider } from "../context/CartContext";
 import ProductCard from "../components/ProductCard";
 
-// SWR fetcher function
+
 const fetcher = (url) => fetch(url).then((res) => res.json());
 
 function MyApp() {
@@ -19,9 +18,7 @@ function MyApp() {
   if (isLoading) return <div>Loading...</div>;
 
   return (
-    <CartProvider>
       <div className="min-h-screen flex flex-col">
-        <Header />
         <main className="flex-grow container mx-auto px-4 py-8">
           <h1 className="text-3xl font-bold mb-6">Welcome to MyStore</h1>
 
@@ -33,7 +30,6 @@ function MyApp() {
           </div>
         </main>
       </div>
-    </CartProvider>
   );
 }
 

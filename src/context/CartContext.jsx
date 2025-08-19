@@ -53,10 +53,11 @@ export const CartProvider = ({ children }) => {
   };
 
   const clearCart = () => setCartItems([]);
+   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
 
-  return (
+  return (  
     <CartContext.Provider
-      value={{ cartItems, addToCart, removeFromCart, clearCart }}
+      value={{ cartItems, addToCart, removeFromCart, clearCart, cartCount }}
     >
       {children}
     </CartContext.Provider>
