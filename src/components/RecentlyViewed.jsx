@@ -11,13 +11,13 @@ const RecentlyViewed = () => {
     // TODO: Implement logic to load recently viewed products from localStorage or cookies.
     // Ensure only the last 3 unique products are shown.
     // This component is currently a placeholder.
-    const storedProducts = []; // Replace with actual logic to retrieve from storage
+    const storedProducts = localStorage.getItem('recentlyViewed') ? JSON.parse(localStorage.getItem('recentlyViewed')) : [];
     setRecentlyViewedProducts(storedProducts);
   }, []);
 
-  if (recentlyViewedProducts.length === 0) {
-    return null; // Don't render if no products have been viewed
-  }
+  // if (recentlyViewedProducts.length === 0) {
+  //   return null; // Don't render if no products have been viewed
+  // }
 
   return (
     <div className="mt-12 p-6 bg-white rounded-lg shadow-md">

@@ -1,5 +1,5 @@
 // components/ProductDetails.js
-import React from 'react';
+import React, { useEffect } from 'react';
 
 const ProductDetails = ({
   product,
@@ -11,6 +11,21 @@ const ProductDetails = ({
   availableSizesForColor,
 }) => {
   // BUG 3: Missing prop validation (removed null check)
+
+  useEffect(() => {
+    if (product) {
+      let viewed = JSON.parse(localStorage.getItem("recentlyViewed") || "[]");
+
+      viewed = viewed.filter((p) => p.id !== product.id);
+
+      viewed.unshift(product);
+
+      viewed = viewed.slice(0, 3);
+
+      localStorage.setItem("recentlyViewed", JSON.stringify(viewed));
+    }
+  }, [product]);
+
 
   const selectedVariant = product.variants.find(
     (v) => v.color === selectedColor,
